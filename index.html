@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재후니 햄 외 3 - 송년 회식</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --primary-color: #1a253a; /* Deep Navy */
+            --accent-color: #c5a059; /* Muted Gold */
+            --bg-color: #f4f6f9;
+            --white: #ffffff;
+            --text-main: #222;
+            --text-sub: #555;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a253a 0%, #243447 100%);
+            color: white;
+            padding: 45px 20px 35px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-family: 'Noto Serif KR', serif;
+            font-size: 28px;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        header .sub-text {
+            color: var(--accent-color);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Info Card */
+        .info-card {
+            background: #fff;
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+            border-bottom: 1px dashed #f0f0f0;
+            padding-bottom: 8px;
+        }
+        
+        .info-row:last-child { border-bottom: none; }
+
+        .info-label { color: #888; font-weight: 500; }
+        .info-val { font-weight: 700; color: var(--primary-color); }
+
+        /* Accordion */
+        .category-title {
+            background-color: #fdfdfd;
+            color: var(--primary-color);
+            padding: 22px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #eaeaea;
+            font-family: 'Noto Serif KR', serif;
+            font-size: 19px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.2s;
+        }
+
+        .category-title:hover {
+            background-color: #f4f4f4;
+        }
+
+        .category-title.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-bottom: none;
+        }
+
+        .category-title::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--accent-color);
+            font-weight: 300;
+        }
+
+        .category-title.active::after {
+            content: '-';
+            color: #fff;
+        }
+
+        .panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #fff;
+        }
+
+        /* Restaurant Item */
+        .res-item {
+            padding: 25px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .res-item:last-child { border-bottom: none; }
+
+        .res-header {
+            margin-bottom: 8px;
+        }
+
+        .res-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #222;
+            display: block;
+        }
+
+        .res-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .menu-box {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent-color);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .menu-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-list li {
+            margin-bottom: 4px;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .menu-list li span:last-child {
+            font-weight: 600;
+        }
+
+        .btn-map {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            text-align: center;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            color: #555;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-map:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+        
+        /* 2nd Round Grid */
+        .second-round-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+            font-size: 11px;
+            background: #f4f6f9;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <p class="sub-text">2025 YEAR-END GATHERING</p>
+        <h1>재후니 햄 외 3</h1>
+        <div style="font-size: 14px; opacity: 0.85; margin-top:5px;">부산 동래 & 온천장 회식 안내</div>
+    </header>
+
+    <div class="info-card">
+        <div class="info-row">
+            <span class="info-label">일시</span>
+            <span class="info-val">2025. 12. 25 (목) 오후 5시</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">장소</span>
+            <span class="info-val">부산 동래구 일대</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">인원</span>
+            <span class="info-val">4명</span>
+        </div>
+        <div style="text-align: center; margin-top: 20px; font-size: 14px; color: #444;">
+            선호하시는 카테고리를 선택해 주십시오.
+        </div>
+    </div>
+
+    <div class="category-title">01. 육류 (프리미엄 돼지/별미)</div>
+    <div class="panel">
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">1. 동래정 (동래점)</span></div>
+            <div class="res-desc">직원이 구워주는 프리미엄 돼지고기. 육즙 가득한 가브리살과 멜조림이 일품인 곳입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>정가브리 (160g)</span> <span>17,000원</span></li>
+                    <li><span>미갈매기 (160g)</span> <span>17,000원</span></li>
+                    <li><span>제주산방 멜조림볶음밥</span> <span>7,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래정 동래점" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">2. 제주옥탑 (동래점)</span></div>
+            <div class="res-desc">제주도 돌담 컨셉의 고급스러운 인테리어. 흑돼지 숄더랙 등 비주얼과 맛을 모두 잡은 곳입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>흑돼지 숄더랙+삼겹살</span> <span>59,000원(세트)</span></li>
+                    <li><span>본생갈비</span> <span>12,000원(100g)</span></li>
+                    <li><span>게장 비빔밥</span> <span>8,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 제주옥탑" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">3. 고더 (동래)</span></div>
+            <div class="res-desc">연기 없고 냄새 적은 깔끔한 고기집. 데이트나 깔끔한 모임에 최적화된 모던한 분위기입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>숙성 통삼겹 (130g)</span> <span>12,000원</span></li>
+                    <li><span>숙성 통목살 (130g)</span> <span>12,000원</span></li>
+                    <li><span>명란 오일 파스타</span> <span>6,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 고더" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">4. 엄지척 닭도리 (동래 본점)</span></div>
+            <div class="res-desc">구이가 부담스럽다면 얼큰한 전골 스타일의 닭볶음탕. 줄 서서 먹는 동래 찐맛집입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>엄지척 곱도리탕</span> <span>33,000원</span></li>
+                    <li><span>엄지척 닭도리탕</span> <span>26,000원</span></li>
+                    <li><span>날치알 주먹밥</span> <span>3,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 엄지척닭도리" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">5. 우돼끼리 (동래점)</span></div>
+            <div class="res-desc">세계 4대 진미 이베리코 돼지고기 전문점. 소고기 같은 식감의 돼지고기를 즐길 수 있습니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>이베리코 꽃목살</span> <span>11,000원(100g)</span></li>
+                    <li><span>늑간살</span> <span>12,000원(100g)</span></li>
+                    <li><span>벌집 껍데기</span> <span>7,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 우돼끼리" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">6. 대길갈비 (온천장)</span></div>
+            <div class="res-desc">온천장의 살아있는 전설. 양념갈비와 생갈비가 유명하며, 노포 감성 충만한 곳입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>한우 생갈비</span> <span>28,000원(150g)</span></li>
+                    <li><span>한우 양념갈비</span> <span>24,000원(180g)</span></li>
+                    <li><span>된장찌개 (필수)</span> <span>5,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/온천장 대길갈비" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+    </div>
+
+    <div class="category-title">02. 해산물 & 별미</div>
+    <div class="panel">
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">1. 깃발집 (온천장)</span></div>
+            <div class="res-desc">물회 명가지만 저녁 안주류가 매우 훌륭합니다. 특히 꽃게 된장조림은 밥도둑이자 술도둑입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>미주구리 회무침</span> <span>30,000원</span></li>
+                    <li><span>꽃게 된장조림</span> <span>33,000원</span></li>
+                    <li><span>가자미 물회</span> <span>18,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/온천장 깃발집" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">2. 303일상 (동래)</span></div>
+            <div class="res-desc">분위기 좋은 퓨전 다이닝. 뜨끈한 전골과 깔끔한 일식을 동시에 즐길 수 있습니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>303 전골 (간장/매운)</span> <span>26,000원</span></li>
+                    <li><span>모듬 사시미</span> <span>39,000원</span></li>
+                    <li><span>밀푀유 나베</span> <span>29,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 303일상" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">3. 원조 소문난 곰장어 (온천장)</span></div>
+            <div class="res-desc">부산 오면 꼭 먹어야 할 곰장어. 연탄불 향이 입혀진 쫄깃한 식감이 일품입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>양념구이 (1인)</span> <span>27,000원</span></li>
+                    <li><span>소금구이 (1인)</span> <span>27,000원</span></li>
+                    <li><span>볶음밥</span> <span>2,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/온천장 원조소문난산곰장어" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">4. 동래바다 (동래)</span></div>
+            <div class="res-desc">가성비와 퀄리티를 모두 잡은 횟집. 돌멍게 등 신선한 해산물 모듬이 인기입니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>제철 모듬회 (중)</span> <span>50,000원</span></li>
+                    <li><span>해산물 모듬</span> <span>35,000원</span></li>
+                    <li><span>돌멍게</span> <span>20,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래바다" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">5. 바다함 (온천장)</span></div>
+            <div class="res-desc">푸짐한 조개전골과 해물찜 전문점. 룸이 있어 프라이빗하며 국물이 끝내줍니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>편백 해물찜</span> <span>70,000원</span></li>
+                    <li><span>조개전골 (3인)</span> <span>59,000원</span></li>
+                    <li><span>해물파전</span> <span>15,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/온천장 바다함" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+        <div class="res-item">
+            <div class="res-header"><span class="res-name">6. 호성 (동래)</span></div>
+            <div class="res-desc">메가마트 인근 현지인 맛집. 회를 시키면 코스처럼 요리가 계속 나옵니다.</div>
+            <div class="menu-box">
+                <span class="menu-title">SIGNATURE MENU</span>
+                <ul class="menu-list">
+                    <li><span>모듬회 (3인)</span> <span>70,000원</span></li>
+                    <li><span>물회</span> <span>15,000원</span></li>
+                    <li><span>우럭매운탕</span> <span>25,000원</span></li>
+                </ul>
+            </div>
+            <a href="https://map.naver.com/v5/search/동래 호성횟집" target="_blank" class="btn-map">📍 지도 보기</a>
+        </div>
+    </div>
+
+    <div class="category-title">03. 2차 추천 (이자카야/펍)</div>
+    <div class="panel bg-light">
+        <div class="second-round-grid">
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">1. 술곳간 (동래)</span></div>
+                <div class="res-desc">고급 막걸리바. 조용하고 분위기 최상.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>명란 감자전</span> <span>18,000</span></li><li><span>복순도가</span> <span>20,000</span></li><li><span>두부김치</span> <span>18,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 술곳간" target="_blank" class="btn-map">지도</a>
+            </div>
+            
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">2. 붉은호랑이 (동래)</span></div>
+                <div class="res-desc">항상 웨이팅 있는 핫플 이자카야.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>마파두부</span> <span>18,000</span></li><li><span>모듬사시미</span> <span>35,000</span></li><li><span>멘치카츠</span> <span>12,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 붉은호랑이" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">3. 가련한부엌 (동래)</span></div>
+                <div class="res-desc">가정식 술집 컨셉. 안주가 다양하고 맛남.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>가련한 탕수육</span> <span>16,000</span></li><li><span>불고기 계란말이</span> <span>15,000</span></li><li><span>나가사키 짬뽕</span> <span>18,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 가련한부엌" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">4. 호맥 (동래)</span></div>
+                <div class="res-desc">호떡+맥주. 2차로 가볍게 달달한 안주.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>애플시나몬 호떡</span> <span>13,500</span></li><li><span>앙설탕 호떡</span> <span>12,000</span></li><li><span>흑당 아이스크림</span> <span>4,500</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 호맥" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">5. 오노고로 (동래)</span></div>
+                <div class="res-desc">일본 감성 뿜뿜하는 카레 & 철판요리.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>오꼬노미야끼</span> <span>16,000</span></li><li><span>야끼소바</span> <span>15,000</span></li><li><span>카레나베</span> <span>21,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 오노고로" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">6. 심야의 미식가 (온천장)</span></div>
+                <div class="res-desc">온천장의 숨은 고수. 꼬치구이 맛집.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>모듬꼬치 5종</span> <span>16,000</span></li><li><span>돈코츠 오뎅탕</span> <span>20,000</span></li><li><span>명란구이</span> <span>10,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/온천장 심야의미식가" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">7. 동래회관 (동래)</span></div>
+                <div class="res-desc">수제맥주와 피자. 분위기 힙함.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>페퍼로니 피자</span> <span>18,000</span></li><li><span>수제맥주 샘플러</span> <span>18,000</span></li><li><span>감바스</span> <span>17,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래회관" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">8. 미광요리주점 (동래)</span></div>
+                <div class="res-desc">웨이팅 필수인 한식 주점.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>묵은지 참치말이</span> <span>9,000</span></li><li><span>미광전골</span> <span>24,000</span></li><li><span>육회</span> <span>22,000</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 미광" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">9. 희망통닭 (동래)</span></div>
+                <div class="res-desc">동래 3대 통닭. 2차는 치맥이 진리.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>후라이드 치킨</span> <span>19,000</span></li><li><span>닭똥집(소)</span> <span>10,000</span></li><li><span>생맥주 500cc</span> <span>4,500</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 희망통닭" target="_blank" class="btn-map">지도</a>
+            </div>
+
+            <div class="res-item">
+                <div class="res-header"><span class="res-name">10. 귀인 (동래)</span></div>
+                <div class="res-desc">조용하고 아늑한 분위기의 감성 주점.</div>
+                <div class="menu-box" style="margin-bottom:5px; padding:10px;">
+                    <ul class="menu-list"><li><span>귀인 편백찜</span> <span>28,000</span></li><li><span>해물 크림짬뽕</span> <span>22,000</span></li><li><span>하이볼</span> <span>8,000~</span></li></ul>
+                </div>
+                <a href="https://map.naver.com/v5/search/동래 귀인" target="_blank" class="btn-map">지도</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            Hosted by Jaehuni Ham<br>
+            Designed for VIPs
+        </p>
+    </footer>
+</div>
+
+<script>
+    var acc = document.getElementsByClassName("category-title");
+    var i;
+
+    for (i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            } 
+        });
+    }
+</script>
+
+</body>
+</html>
